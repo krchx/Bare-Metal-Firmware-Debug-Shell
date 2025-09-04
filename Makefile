@@ -30,7 +30,7 @@ $(TARGET): $(OBJS)
 
 # Rule to run in QEMU
 run: all
-	qemu-system-arm -M versatilepb -nographic -kernel $(TARGET)
+	qemu-system-arm -M versatilepb -nographic -semihosting -kernel $(TARGET) || true
 
 # Rule to clean up build artifacts
 clean:
